@@ -18,3 +18,7 @@ Site estático em português. Abra index.html no navegador para conferir o resul
 - A imagem de compartilhamento usa o domínio www.securon.com.br. Se a publicação usar outro domínio definitivo, ajuste og:image em index.html.
 
 A preferência de movimento reduzido do dispositivo troca o passeio pela seleção manual das cenas. O conteúdo dos serviços e os contatos também ficam disponíveis com JavaScript desativado.
+
+## Manutenção
+
+A seção Manutenção apresenta revisões preventivas e reparos corretivos. O visitante pode sugerir uma frequência e abrir uma conversa com a equipe pelo WhatsApp. A equipe confirma cobertura, valores e datas diretamente com o cliente. Para ajustar as frequências, edite o seletor no index.html.

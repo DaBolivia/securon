@@ -148,3 +148,16 @@ refresh();
 window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', refresh);
 reduce.addEventListener('change', refresh);
+
+const frequency = document.getElementById('frequencia');
+const planLink = document.getElementById('consultar-plano');
+const defaultPlanUrl = planLink.href;
+function updatePlanLink() {
+  const request = 'Olá, Securon! Gostaria de um orçamento para manutenção preventiva com frequência '
+    + frequency.value.toLowerCase() + ' no meu imóvel.';
+  planLink.href = frequency.value
+    ? 'https://wa.me/5569992949194?text=' + encodeURIComponent(request)
+    : defaultPlanUrl;
+}
+frequency.addEventListener('change', updatePlanLink);
+window.addEventListener('pageshow', updatePlanLink);
