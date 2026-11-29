@@ -33,17 +33,37 @@ const services = [
 
 const tour = document.querySelector('.tour');
 const stage = tour.querySelector('.stage');
-const house = tour.querySelector('.house');
+const film = tour.querySelector('.film-track');
+const still = tour.querySelector('.film-still');
 const heading = document.querySelector('#headline');
 const intro = document.querySelector('#intro');
 const link = document.querySelector('#hero-link');
 const buttons = [...tour.querySelectorAll('[data-step]')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const initial = { heading: heading.innerHTML, intro: intro.textContent, url: link.href };
-const camera = [
-  [60, 53, 1], [66, 57, 1.42], [47, 52, 1.67],
-  [73, 33, 1.46], [92, 70, 1.8], [92, 15, 1.65]
-];
+const secondsPerScene = 2;
+const filmLength = services.length * secondsPerScene + secondsPerScene;
+let targetTime = 0;
+let filmFailed = false;
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+function syncFilm() {
+  if (reduce.matches || filmFailed || film.readyState < 1 || film.seeking) return;
+  if (Math.abs(film.currentTime - targetTime) > 1 / 30) {
+    film.currentTime = targetTime;
+  }
+}
+film.addEventListener('loadedmetadata', syncFilm);
+film.addEventListener('loadeddata', () => {
+  if (!reduce.matches) film.classList.add('show');
+  syncFilm();
+});
+film.addEventListener('seeked', syncFilm);
+film.addEventListener('error', () => {
+  filmFailed = true;
+  film.classList.remove('show');
+});
+
 const captions = [
   'Sensores acompanham portas, janelas e áreas de circulação.',
   'Uma barreira de proteção acompanha o contorno do terreno.',
@@ -58,12 +78,10 @@ function showScene(index) {
   if (selected === index) return;
   selected = index;
   const service = services[index - 1];
-  const [x, y, zoom] = camera[index];
-  const picture = document.querySelector('#detail-image');
-  house.style.transformOrigin = x + '% ' + y + '%';
-  house.style.transform = 'scale(' + zoom + ')';
+  still.style.backgroundImage = service
+    ? 'url("imagens/cenas/' + service.slug + '.webp")'
+    : 'url("imagens/residencia.webp")';
   stage.classList.toggle('active-scene', !!service);
-  document.querySelector('#detail').hidden = !service;
   document.querySelector('#chapter').textContent = service ? index + ' / 5 · ' + service.name : 'Visão geral';
   document.querySelector('#category').textContent = service ? service.name : 'Segurança patrimonial';
   if (service) {
@@ -71,8 +89,6 @@ function showScene(index) {
     intro.textContent = captions[index - 1];
     link.textContent = 'Conhecer o serviço';
     link.href = '#' + service.slug;
-    picture.src = 'imagens/' + service.slug + '.webp';
-    picture.alt = service.alt;
   } else {
     heading.innerHTML = initial.heading;
     intro.textContent = initial.intro;
@@ -96,7 +112,9 @@ function onScroll() {
   pending = true;
   requestAnimationFrame(() => {
     const fraction = (window.scrollY - stageStart()) / stageLength();
-    showScene(Math.min(services.length, Math.max(0, Math.floor(fraction * buttons.length))));
+    targetTime = clamp(fraction * filmLength, 0, filmLength - 1 / 24);
+    showScene(Math.min(services.length, Math.floor((targetTime + 0.5) / secondsPerScene)));
+    syncFilm();
     pending = false;
   });
 }
@@ -111,8 +129,18 @@ buttons.forEach((button, index) => button.addEventListener('click', () => {
 function refresh() {
   document.querySelector('.tour-caption span').lastChild.textContent =
     reduce.matches ? ' Selecione uma cena' : ' Role para explorar';
-  if (reduce.matches) showScene(0);
-  else onScroll();
+  if (reduce.matches) {
+    film.classList.remove('show');
+    showScene(0);
+    return;
+  }
+  if (!film.hasAttribute('src')) {
+    film.preload = 'auto';
+    film.src = 'videos/visita-securon.mp4';
+  } else if (film.readyState >= 2 && !filmFailed) {
+    film.classList.add('show');
+  }
+  onScroll();
 }
 tour.classList.add('ready');
 showScene(0);

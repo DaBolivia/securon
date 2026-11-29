@@ -11,9 +11,10 @@ Site estático em português. Abra index.html no navegador para conferir o resul
 ## Edição
 
 - index.html contém a navegação, as descrições, os endereços de atendimento e as mensagens dos botões de orçamento.
-- estilo.css define cores, tamanhos, layout para celular e movimentos de câmera.
-- site.js controla as cinco etapas, seus textos curtos e os pontos de zoom.
-- imagens contém a residência ilustrativa, o logotipo e os detalhes dos equipamentos. A abertura usa imagens WebP e transformações CSS.
+- estilo.css define cores, tamanhos, layout para celular e o enquadramento das cenas.
+- site.js controla as cinco etapas, seus textos curtos e a sincronização do vídeo com a rolagem.
+- imagens contém a residência ilustrativa, o logotipo e os detalhes dos equipamentos. A subpasta cenas contém os planos estáticos alternativos.
+- videos/visita-securon.mp4 contém a sequência panorâmica de 12 segundos em HD. A rolagem controla o tempo do filme nos dois sentidos.
 - A imagem de compartilhamento usa o domínio www.securon.com.br. Se a publicação usar outro domínio definitivo, ajuste og:image em index.html.
 
 A preferência de movimento reduzido do dispositivo troca o passeio pela seleção manual das cenas. O conteúdo dos serviços e os contatos também ficam disponíveis com JavaScript desativado.

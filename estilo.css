@@ -72,13 +72,11 @@ nav {
   display:flex;
   flex-direction:column;
   justify-content:center}
-.house,.shade {
+.film,.shade {
   position:absolute;
   inset:0;
   z-index:-2}
-.house {
-  background:url(imagens/residencia.webp) 60% 53%/cover;
-  transition:transform 1.1s cubic-bezier(.22,.63,.22,1),transform-origin 1.1s}
+
 .shade {
   z-index:-1;
   background:linear-gradient(90deg,#080b0be8 0%,#080b0ba8 24%,transparent 65%),linear-gradient(0deg,#0b0d0df7 0%,transparent 33%)}
@@ -185,18 +183,8 @@ h1 em {
   width:20px}
 .controls:has(.rail:empty) {
   display:none}
-#detail {
-  width:clamp(230px,32vw,490px);
-  border:1px solid #a17855;
-  border-radius:6px;
-  overflow:hidden;
-  background:#191918;
-  box-shadow:0 20px 70px #0008}
-#detail img {
-  width:100%;
-  height:clamp(160px,28vh,325px);
-  object-fit:cover;
-  display:block}
+
+
 .active-scene h1 {
   font-size:clamp(50px,5.8vw,94px)}
 .active-scene .shade {
@@ -300,8 +288,7 @@ nav {
   padding:8px 10px}
 .stage {
   min-height:510px}
-.house {
-  background-position:68% center}
+
 .shade {
   background:linear-gradient(0deg,#0b0d0dfc 1%,#080b0bef 22%,#080b0b75 58%,transparent 86%)}
 .scene {
@@ -336,10 +323,8 @@ h1 {
   padding-bottom:105px}
 .active-scene .shade {
   background:linear-gradient(0deg,#0b0d0d 5%,#0b0d0dd8 65%,#0b0d0d55)}
-#detail {
-  width:145px}
-#detail img {
-  height:83px}
+
+
 .active-scene h1 {
   font-size:clamp(36px,9vw,55px)}
 .active-scene #intro {
@@ -383,8 +368,7 @@ h1,.active-scene h1 {
   display:none}
 .controls {
   bottom:5px}
-#detail {
-  display:none}
+
 .primary {
   padding:8px 12px}
 }
@@ -398,7 +382,24 @@ h1,.active-scene h1 {
 .stage {
   position:relative;
   top:0}
-.house {
-  transform:none!important}
+
 }
 
+
+
+/* The full-bleed film and its still fallback share a focal point on portrait screens. */
+.film { overflow: hidden; background: #121410; }
+.film-still, .film-track {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.film-still { background: url(imagens/residencia.webp) 68% center / cover; }
+.film-track { object-fit: cover; object-position: 68% center; opacity: 0; }
+.film-track.show { opacity: 1; }
+@media (max-width: 640px) {
+  .active-scene .shade {
+    background: linear-gradient(0deg, #080a0afc 4%, #080a0ae0 32%, #080a0a45 62%, transparent 82%);
+  }
+}
